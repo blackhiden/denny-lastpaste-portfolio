@@ -1,0 +1,9 @@
+# Denny Lastpaste
+
+> Portfolio of Denny Lastpaste — software developer and infrastructure enthusiast based in Jember, Indonesia.
+
+## Pages
+
+- [Home](https://blackhiden.com/): Portfolio overview, selected work, and contact details.
+- [GitHub](https://github.com/blackhiden): Public repositories and homelab projects.
+- [Blog](https://blackhiden.blogspot.com): Notes on software, infrastructure, and hardware.

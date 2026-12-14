@@ -28,6 +28,24 @@ page: browsers block ES module scripts and stylesheets loaded from `file://`
 because their origin is `null` (CORS). This is a browser security restriction,
 not a build error. Use `npm run preview` instead.
 
+## Releases
+
+Releases are automated by `.github/workflows/release.yml`. Pushing a tag that
+matches `v*` (for example `v1.0.0`) runs `npm ci` and `npm run build` on Node.js
+20, zips the `dist/` bundle as `denny-lastpaste-portfolio-<tag>.zip`, and
+publishes a GitHub Release for that tag with the archive attached and
+auto-generated release notes.
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The workflow needs no extra secrets: it uses the default `GITHUB_TOKEN` with
+`contents: write` permission. Re-running a failed job for the same tag is safe;
+the release step fails if the release already exists, so delete the release
+before retrying a partially published one.
+
 ## Tooling notes
 
 - `vite.config.js` enables `@vitejs/plugin-react`, which compiles JSX with the
@@ -36,6 +54,23 @@ not a build error. Use `npm run preview` instead.
   `Uncaught ReferenceError: React is not defined`.
 - `base: './'` keeps built asset paths relative, so `dist/` can be served from a
   sub-path (for example a GitHub Pages project site) without reconfiguration.
+
+## Fonts
+
+JetBrains Mono is self-hosted from `public/fonts/` under the SIL Open Font
+License 1.1 (see `public/fonts/OFL.txt`). `index.html` preloads the latin
+variable font and `src/styles.css` declares it with `font-display: swap`, so the
+site does not depend on Google Fonts at runtime.
+
+## Static metadata
+
+- `public/robots.txt` — crawl policy.
+- `public/llms.txt` — LLM-friendly site summary and links.
+- `public/.well-known/ard.json` — Agentic Resource Discovery manifest. It is
+  intentionally empty because the portfolio does not expose agentic resources
+  (MCP tools, A2A agents, or skills).
+- `public/.well-known/ai-catalog.json` — legacy AI Catalog manifest kept for
+  Lighthouse 13.5.0 compatibility; it is also intentionally empty.
 
 ## Features
 
@@ -46,6 +81,7 @@ not a build error. Use `npm run preview` instead.
 - Copy-to-clipboard handle control
 - Reduced-motion support and keyboard focus states
 - No UI framework; React + CSS + Lucide icons
+- Self-hosted JetBrains Mono with `font-display: swap` and a preload hint
 
 ## Content notes
 

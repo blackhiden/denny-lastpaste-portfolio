@@ -298,7 +298,7 @@ function App() {
       <div className="top-progress" style={{ transform: `scaleX(${scrollProgress})` }} />
       <header className="site-header">
         <div className="nav-wrap container">
-          <a className="brand" href="#top" onClick={(event) => { event.preventDefault(); goTo('top'); }} aria-label="Denny Lastpaste home">
+          <a className="brand" href="#top" onClick={(event) => { event.preventDefault(); goTo('top'); }}>
             <span className="brand-mark">DL<span>.</span></span>
             <span className="brand-name">DENNY LASTPASTE</span>
           </a>
@@ -432,7 +432,7 @@ function App() {
                       <p>{project.description}</p>
                       <div className="project-tags">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>
                       <div className="project-card-footer">
-                        {project.href ? <a href={project.href} target="_blank" rel="noreferrer">View project <ArrowUpRight size={14} /></a> : <span className="no-public-link">Architecture notes</span>}
+                        {project.href ? <a href={project.href} target="_blank" rel="noreferrer">View project<span className="sr-only"> — {project.title}</span> <ArrowUpRight size={14} /></a> : <span className="no-public-link">Architecture notes</span>}
                         {project.secondaryHref && <a className="secondary-project-link" href={project.secondaryHref} target="_blank" rel="noreferrer">{project.secondaryLabel} <ExternalLink size={12} /></a>}
                         <span className="project-index">0{projects.findIndex((item) => item.id === project.id) + 1}</span>
                       </div>
